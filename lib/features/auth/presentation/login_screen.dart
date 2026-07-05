@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_colors.dart';
-import '../../../shared/widgets/app_text_field.dart';
-import '../../../shared/widgets/app_checkbox.dart';
-import '../../../shared/widgets/app_button.dart';
-import '../../dashboard/presentation/dashboard_screen.dart';
-import '../data/auth_service.dart';
-import '../../../shared/widgets/app_alert_service.dart';
+import 'package:d_matka/core/constants/app_colors.dart';
+import 'package:d_matka/shared/widgets/app_text_field.dart';
+import 'package:d_matka/shared/widgets/app_checkbox.dart';
+import 'package:d_matka/shared/widgets/app_button.dart';
+import 'package:d_matka/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:d_matka/features/auth/data/auth_service.dart';
+import 'package:d_matka/shared/widgets/app_alert_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -145,6 +145,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           username: _usernameController.text.trim(),
                           password: _passwordController.text,
                         );
+
+                        if (!context.mounted) return;
 
                         if (success) {
                           Navigator.pushReplacement(
