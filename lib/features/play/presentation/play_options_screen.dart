@@ -8,38 +8,42 @@ import 'package:d_matka/shared/widgets/app_top_bar.dart';
 
 class PlayOptionsScreen extends StatelessWidget {
   final String marketName;
+  final bool isOpenSession;
 
-  const PlayOptionsScreen({super.key, required this.marketName});
+  const PlayOptionsScreen({
+    super.key,
+    required this.marketName,
+    required this.isOpenSession,
+  });
+
+  static const List<String> _openGames = [
+    "Single Ank",
+    "Jodi",
+    "Single Panna",
+    "Double Panna",
+    "Triple Panna",
+    "DP Motor",
+    "SP Motor",
+    "SP CP",
+    "DP CP",
+    "Half Sangam",
+    "Full Sangam",
+  ];
+
+  static const List<String> _closeGames = [
+    "Single Ank",
+    "Single Panna",
+    "Double Panna",
+    "Triple Panna",
+    "DP Motor",
+    "SP Motor",
+    "SP CP",
+    "DP CP",
+  ];
 
   @override
   Widget build(BuildContext context) {
-    // Temporary. Later this will come from backend/business logic.
-    final bool isOpenSession = true;
-
-    final List<String> games = isOpenSession
-        ? [
-            "Single Ank",
-            "Jodi",
-            "Single Panna",
-            "Double Panna",
-            "Triple Panna",
-            "DP Motor",
-            "SP Motor",
-            "SP CP",
-            "DP CP",
-            "Half Sangam",
-            "Full Sangam",
-          ]
-        : [
-            "Single Ank",
-            "Single Panna",
-            "Double Panna",
-            "Triple Panna",
-            "DP Motor",
-            "SP Motor",
-            "SP CP",
-            "DP CP",
-          ];
+    final games = isOpenSession ? _openGames : _closeGames;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -56,7 +60,7 @@ class PlayOptionsScreen extends StatelessWidget {
             SessionCard(
               marketName: marketName,
               isOpenSession: isOpenSession,
-              timer: "01:42:15",
+              timer: isOpenSession ? "01:42:15" : "00:38:42",
             ),
 
             const SizedBox(height: 20),
@@ -82,7 +86,8 @@ class PlayOptionsScreen extends StatelessWidget {
                 return GameOptionCard(
                   title: games[index],
                   onTap: () {
-                    // Navigation to each game screen will be added later.
+                    // Next step:
+                    // Navigate to Single Ank, Jodi, etc.
                   },
                 );
               },

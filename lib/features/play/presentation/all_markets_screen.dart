@@ -20,62 +20,72 @@ class _AllMarketsScreenState extends State<AllMarketsScreen> {
   final List<Map<String, dynamic>> _markets = [
     {
       "name": "KALINGA DAY",
-      "open": true,
+      "active": true,
+      "session": "open",
       "statusTitle": "Closing In",
       "statusValue": "01:42:15",
     },
     {
       "name": "MILAN DAY",
-      "open": true,
+      "active": true,
+      "session": "close",
       "statusTitle": "Closing In",
       "statusValue": "00:38:42",
     },
     {
       "name": "RAJDHANI DAY",
-      "open": true,
+      "active": true,
+      "session": "open",
       "statusTitle": "Closing In",
       "statusValue": "02:15:08",
     },
     {
       "name": "TIME BAZAR DAY",
-      "open": true,
+      "active": true,
+      "session": "close",
       "statusTitle": "Closing In",
       "statusValue": "00:52:30",
     },
     {
       "name": "MAIN BAZAR DAY",
-      "open": false,
-      "statusTitle": "Market Time",
+      "active": false,
+      "session": "close",
+      "statusTitle": "Market Closed",
       "statusValue": "01:50 PM - 02:50 PM",
     },
     {
       "name": "SRIDEVI DAY",
-      "open": true,
+      "active": true,
+      "session": "open",
       "statusTitle": "Closing In",
       "statusValue": "01:18:11",
     },
     {
       "name": "MADHUR DAY",
-      "open": true,
+      "active": true,
+      "session": "close",
       "statusTitle": "Closing In",
       "statusValue": "00:27:45",
     },
     {
       "name": "SUPREME DAY",
-      "open": false,
-      "statusTitle": "Market Time",
+      "active": false,
+      "session": "close",
+      "statusTitle": "Market Closed",
       "statusValue": "03:10 PM - 04:10 PM",
     },
     {
       "name": "KALYAN DAY",
-      "open": true,
+      "active": true,
+      "session": "open",
       "statusTitle": "Closing In",
       "statusValue": "00:11:26",
     },
     {
       "name": "DISAWAR",
-      "open": false,
-      "statusTitle": "Market Time",
+      "active": false,
+      "session": "close",
+      "statusTitle": "Market Closed",
       "statusValue": "05:00 PM - 06:00 PM",
     },
   ];
@@ -90,14 +100,14 @@ class _AllMarketsScreenState extends State<AllMarketsScreen> {
             _searchText.toLowerCase(),
           );
         }).toList()..sort((a, b) {
-          final aOpen = a["open"] as bool;
-          final bOpen = b["open"] as bool;
+          final aActive = a["active"] == true;
+          final bActive = b["active"] == true;
 
-          if (aOpen == bOpen) {
+          if (aActive == bActive) {
             return a["name"].toString().compareTo(b["name"].toString());
           }
 
-          return aOpen ? -1 : 1;
+          return aActive ? -1 : 1;
         });
 
     return Scaffold(
@@ -132,20 +142,32 @@ class _AllMarketsScreenState extends State<AllMarketsScreen> {
                   : ListView.builder(
                       itemCount: filteredMarkets.length,
                       itemBuilder: (context, index) {
-                        final Map<String, dynamic> market =
-                            filteredMarkets[index];
+                        final market = filteredMarkets[index];
 
                         return MarketTile(
                           marketName: market["name"],
-                          isOpen: market["open"],
+                          isOpen: market["active"],
                           statusTitle: market["statusTitle"],
                           statusValue: market["statusValue"],
                           onTap: () {
+                            if (!market["active"]) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  behavior: SnackBarBehavior.floating,
+                                  content: Text(
+                                    "${market["name"]} is currently suspended.",
+                                  ),
+                                ),
+                              );
+                              return;
+                            }
+
                             Navigator.push(
                               context,
                               MaterialPageRoute(
                                 builder: (_) => PlayOptionsScreen(
-                                  marketName: market["name"] as String,
+                                  marketName: market["name"],
+                                  isOpenSession: market["session"] == "open",
                                 ),
                               ),
                             );
