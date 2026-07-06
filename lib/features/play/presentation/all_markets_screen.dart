@@ -144,7 +144,9 @@ class _AllMarketsScreenState extends State<AllMarketsScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => const PlayOptionsScreen(),
+                                builder: (_) => PlayOptionsScreen(
+                                  marketName: market["name"] as String,
+                                ),
                               ),
                             );
                           },
