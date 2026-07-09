@@ -8,6 +8,9 @@ import 'package:d_matka/features/dashboard/presentation/widgets/status_banner.da
 import 'package:d_matka/features/dashboard/presentation/widgets/wallet_card.dart';
 import 'package:d_matka/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:d_matka/shared/widgets/app_top_bar.dart';
+import 'package:d_matka/features/play/presentation/all_markets_screen.dart';
+import 'package:d_matka/features/results/presentation/results_screen.dart';
+import 'package:d_matka/features/wallet/presentation/wallet_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -29,7 +32,15 @@ class DashboardScreen extends StatelessWidget {
 
             AppDesign.gap16,
 
-            const WalletCard(points: 12540),
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const WalletScreen()),
+                );
+              },
+              child: const WalletCard(points: 12540),
+            ),
 
             AppDesign.gap16,
 
@@ -43,7 +54,12 @@ class DashboardScreen extends StatelessWidget {
                 ),
                 TextButton(
                   onPressed: () {
-                    // TODO: Navigate to All Markets
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const AllMarketsScreen(),
+                      ),
+                    );
                   },
                   child: const Text("View All >"),
                 ),
@@ -74,7 +90,10 @@ class DashboardScreen extends StatelessWidget {
                 ),
                 TextButton(
                   onPressed: () {
-                    // TODO: Navigate to Results Screen
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const ResultsScreen()),
+                    );
                   },
                   child: const Text("View All >"),
                 ),

@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:d_matka/core/constants/app_colors.dart';
 import 'package:d_matka/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:d_matka/features/play/presentation/all_markets_screen.dart';
+import 'package:d_matka/features/results/presentation/results_screen.dart';
+import 'package:d_matka/features/wallet/presentation/wallet_screen.dart';
+import 'package:d_matka/features/profile/presentation/profile_screen.dart';
 
 class AppBottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -31,12 +34,15 @@ class AppBottomNavBar extends StatelessWidget {
           ),
           child: Row(
             children: [
+              /// Dashboard
               Expanded(
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(28),
+                child: _NavItem(
+                  icon: Icons.home_rounded,
+                  label: "Dashboard",
+                  selected: currentIndex == 0,
                   onTap: () {
                     if (currentIndex != 0) {
-                      Navigator.pushReplacement(
+                      Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (_) => const DashboardScreen(),
@@ -44,36 +50,69 @@ class AppBottomNavBar extends StatelessWidget {
                       );
                     }
                   },
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.home_rounded,
-                        color: currentIndex == 0
-                            ? AppColors.primary
-                            : Colors.grey,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        "Dashboard",
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: currentIndex == 0
-                              ? AppColors.primary
-                              : Colors.grey,
+                ),
+              ),
+
+              /// Results
+              Expanded(
+                child: _NavItem(
+                  icon: Icons.emoji_events_rounded,
+                  label: "Results",
+                  selected: currentIndex == 1,
+                  onTap: () {
+                    if (currentIndex != 1) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ResultsScreen(),
                         ),
-                      ),
-                    ],
-                  ),
+                      );
+                    }
+                  },
+                ),
+              ),
+
+              /// Space for Floating Button
+              const SizedBox(width: 70),
+
+              /// Wallet
+              Expanded(
+                child: _NavItem(
+                  icon: Icons.wallet_rounded,
+                  label: "Wallet",
+                  selected: currentIndex == 2,
+                  onTap: () {
+                    if (currentIndex != 2) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const WalletScreen()),
+                      );
+                    }
+                  },
+                ),
+              ),
+
+              /// Profile
+              Expanded(
+                child: _NavItem(
+                  icon: Icons.person_rounded,
+                  label: "Profile",
+                  selected: currentIndex == 3,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                    );
+                  },
                 ),
               ),
             ],
           ),
         ),
 
+        /// Floating Play Button
         Positioned(
-          top: -22,
+          top: -18,
           child: GestureDetector(
             onTap: () {
               Navigator.push(
@@ -104,6 +143,47 @@ class AppBottomNavBar extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? AppColors.primary : Colors.grey;
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(28),
+      onTap: onTap,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: color),
+
+          const SizedBox(height: 4),
+
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
