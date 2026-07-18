@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'package:d_matka/core/constants/app_colors.dart';
 import 'package:d_matka/core/theme/app_design.dart';
+
+import 'package:d_matka/features/play/models/game_type.dart';
+import 'package:d_matka/features/play/presentation/game_play_screen.dart';
+
 import 'package:d_matka/features/play/presentation/widgets/game_option_card.dart';
 import 'package:d_matka/features/play/presentation/widgets/session_card.dart';
+
 import 'package:d_matka/shared/widgets/app_top_bar.dart';
 
 class PlayOptionsScreen extends StatelessWidget {
@@ -16,40 +21,38 @@ class PlayOptionsScreen extends StatelessWidget {
     required this.isOpenSession,
   });
 
-  static const List<String> _openGames = [
-    "Single Ank",
-    "Jodi",
-    "Single Panna",
-    "Double Panna",
-    "Triple Panna",
-    "DP Motor",
-    "SP Motor",
-    "SP CP",
-    "DP CP",
-    "Half Sangam",
-    "Full Sangam",
+  static const List<_GameOption> _openGames = [
+    _GameOption("Single Ank", GameType.singleAnk),
+    _GameOption("Jodi", GameType.jodi),
+    _GameOption("Single Panna", GameType.singlePanna),
+    _GameOption("Double Panna", GameType.doublePanna),
+    _GameOption("Triple Panna", GameType.triplePanna),
+    _GameOption("DP Motor", GameType.dpMotor),
+    _GameOption("SP Motor", GameType.spMotor),
+    _GameOption("SP CP", GameType.spCp),
+    _GameOption("DP CP", GameType.dpCp),
+    _GameOption("Half Sangam", GameType.halfSangam),
+    _GameOption("Full Sangam", GameType.fullSangam),
   ];
 
-  static const List<String> _closeGames = [
-    "Single Ank",
-    "Single Panna",
-    "Double Panna",
-    "Triple Panna",
-    "DP Motor",
-    "SP Motor",
-    "SP CP",
-    "DP CP",
+  static const List<_GameOption> _closeGames = [
+    _GameOption("Single Ank", GameType.singleAnk),
+    _GameOption("Single Panna", GameType.singlePanna),
+    _GameOption("Double Panna", GameType.doublePanna),
+    _GameOption("Triple Panna", GameType.triplePanna),
+    _GameOption("DP Motor", GameType.dpMotor),
+    _GameOption("SP Motor", GameType.spMotor),
+    _GameOption("SP CP", GameType.spCp),
+    _GameOption("DP CP", GameType.dpCp),
   ];
 
   @override
   Widget build(BuildContext context) {
     final games = isOpenSession ? _openGames : _closeGames;
-
+    final timer = isOpenSession ? "01:42:15" : "00:38:42";
     return Scaffold(
       backgroundColor: AppColors.background,
-
       appBar: AppTopBar(title: marketName),
-
       body: SingleChildScrollView(
         padding: AppDesign.screenPadding,
         child: Column(
@@ -60,7 +63,7 @@ class PlayOptionsScreen extends StatelessWidget {
             SessionCard(
               marketName: marketName,
               isOpenSession: isOpenSession,
-              timer: isOpenSession ? "01:42:15" : "00:38:42",
+              timer: timer,
             ),
 
             const SizedBox(height: 20),
@@ -83,11 +86,22 @@ class PlayOptionsScreen extends StatelessWidget {
                 childAspectRatio: 2.4,
               ),
               itemBuilder: (context, index) {
+                final game = games[index];
+
                 return GameOptionCard(
-                  title: games[index],
+                  title: game.title,
                   onTap: () {
-                    // Next step:
-                    // Navigate to Single Ank, Jodi, etc.
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => GamePlayScreen(
+                          marketName: marketName,
+                          gameType: game.gameType,
+                          isOpenSession: isOpenSession,
+                          timer: timer,
+                        ),
+                      ),
+                    );
                   },
                 );
               },
@@ -99,4 +113,11 @@ class PlayOptionsScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class _GameOption {
+  final String title;
+  final GameType gameType;
+
+  const _GameOption(this.title, this.gameType);
 }

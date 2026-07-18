@@ -22,7 +22,7 @@ class SessionCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(AppDesign.cardRadius),
@@ -43,17 +43,17 @@ class SessionCard extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               color: statusColor,
-              fontSize: 22,
+              fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
           ),
 
-          const SizedBox(height: 4),
+          const SizedBox(height: 2),
 
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.access_time_rounded, color: statusColor, size: 26),
+              Icon(Icons.access_time_rounded, color: statusColor, size: 20),
 
               const SizedBox(width: 8),
 
@@ -61,7 +61,7 @@ class SessionCard extends StatelessWidget {
                 timer,
                 style: TextStyle(
                   color: statusColor,
-                  fontSize: 20,
+                  fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
               ),
