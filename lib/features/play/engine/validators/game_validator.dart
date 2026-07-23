@@ -40,10 +40,10 @@ class GameValidator {
         return _validateCp(input);
 
       case GameType.halfSangam:
-        return const ValidationResult.valid();
+        return _validateHalfSangam(input);
 
       case GameType.fullSangam:
-        return const ValidationResult.valid();
+        return _validateFullSangam(input);
     }
   }
 
@@ -106,7 +106,17 @@ class GameValidator {
 
     return const ValidationResult.valid();
   }
+  //==========================================================
+  // ANY PANNA
+  //==========================================================
 
+  static ValidationResult validatePanna(String value) {
+    if (!PannaRepository.isValid(value)) {
+      return const ValidationResult.invalid("Invalid Panna");
+    }
+
+    return const ValidationResult.valid();
+  }
   //==========================================================
   // MOTOR
   //==========================================================
@@ -141,6 +151,59 @@ class GameValidator {
       return const ValidationResult.invalid(
         "First digit must be smaller than second",
       );
+    }
+
+    return const ValidationResult.valid();
+  } //==========================================================
+  // HALF SANGAM
+  //==========================================================
+
+  static ValidationResult _validateHalfSangam(String value) {
+    final parts = value.split('-');
+
+    if (parts.length != 2) {
+      return const ValidationResult.invalid("Format: 123-4 or 4-123");
+    }
+
+    final first = parts[0];
+    final second = parts[1];
+
+    final firstIsPanna = PannaRepository.isValid(first);
+    final secondIsPanna = PannaRepository.isValid(second);
+
+    final firstIsAnk = RegExp(r'^\d$').hasMatch(first);
+    final secondIsAnk = RegExp(r'^\d$').hasMatch(second);
+
+    // Open Panna - Close Ank
+    if (firstIsPanna && secondIsAnk) {
+      return const ValidationResult.valid();
+    }
+
+    // Open Ank - Close Panna
+    if (firstIsAnk && secondIsPanna) {
+      return const ValidationResult.valid();
+    }
+
+    return const ValidationResult.invalid("Use: 123-4 or 4-123");
+  }
+
+  //==========================================================
+  // FULL SANGAM
+  //==========================================================
+
+  static ValidationResult _validateFullSangam(String value) {
+    final parts = value.split('-');
+
+    if (parts.length != 2) {
+      return const ValidationResult.invalid("Format: 123-456");
+    }
+
+    if (!PannaRepository.isValid(parts[0])) {
+      return const ValidationResult.invalid("Invalid Open Panna");
+    }
+
+    if (!PannaRepository.isValid(parts[1])) {
+      return const ValidationResult.invalid("Invalid Close Panna");
     }
 
     return const ValidationResult.valid();

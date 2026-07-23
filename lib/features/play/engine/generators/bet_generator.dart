@@ -56,10 +56,26 @@ class BetGenerator {
       //==========================================================
 
       case GameType.halfSangam:
+        final parts = input.split('-');
+
+        return [
+          Bet(
+            gameType: gameType,
+            values: {"open": parts[0], "close": parts[1]},
+            points: points,
+          ),
+        ];
+
       case GameType.fullSangam:
-        throw UnimplementedError(
-          "Sangam bet generation will be implemented later.",
-        );
+        final parts = input.split('-');
+
+        return [
+          Bet(
+            gameType: gameType,
+            values: {"open": parts[0], "close": parts[1]},
+            points: points,
+          ),
+        ];
     }
   }
 

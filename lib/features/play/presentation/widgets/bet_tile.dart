@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:d_matka/core/constants/app_colors.dart';
 import 'package:d_matka/features/play/models/bet_entry.dart';
+import 'package:d_matka/features/play/models/game_type.dart';
+import 'package:d_matka/features/play/engine/calculators/ank_calculator.dart';
 
 class BetTile extends StatelessWidget {
   final BetEntry entry;
@@ -53,7 +55,7 @@ class BetTile extends StatelessWidget {
           /// User Input
           Expanded(
             child: Text(
-              entry.input,
+              _displayInput(),
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
           ),
@@ -88,5 +90,44 @@ class BetTile extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _displayInput() {
+    switch (entry.gameType) {
+      case GameType.halfSangam:
+        {
+          final parts = entry.input.split('-');
+
+          if (parts.length != 2) return entry.input;
+
+          // Open Half
+          if (parts[0].length == 3) {
+            final openAnk = AnkCalculator.fromPanna(parts[0]);
+
+            return "${parts[0]}-$openAnk${parts[1]}";
+          }
+
+          // Close Half
+          final closeAnk = AnkCalculator.fromPanna(parts[1]);
+
+          return "${parts[0]}$closeAnk-${parts[1]}";
+        }
+
+      case GameType.fullSangam:
+        {
+          final parts = entry.input.split('-');
+
+          if (parts.length != 2) return entry.input;
+
+          final openAnk = AnkCalculator.fromPanna(parts[0]);
+
+          final closeAnk = AnkCalculator.fromPanna(parts[1]);
+
+          return "${parts[0]}-$openAnk$closeAnk-${parts[1]}";
+        }
+
+      default:
+        return entry.input;
+    }
   }
 }

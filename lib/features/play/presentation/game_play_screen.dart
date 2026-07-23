@@ -16,6 +16,7 @@ import 'widgets/add_bet_button.dart';
 import 'package:d_matka/shared/widgets/app_top_bar.dart';
 import 'widgets/session_card.dart';
 import 'package:d_matka/features/play/presentation/bet_slip_screen.dart';
+import 'widgets/sangam_input_card.dart';
 
 class GamePlayScreen extends StatefulWidget {
   final String marketName;
@@ -37,7 +38,10 @@ class GamePlayScreen extends StatefulWidget {
 class _GamePlayScreenState extends State<GamePlayScreen> {
   final _numberController = TextEditingController();
   final _pointsController = TextEditingController();
-
+  final _openPannaController = TextEditingController();
+  final _openAnkController = TextEditingController();
+  final _closeAnkController = TextEditingController();
+  final _closePannaController = TextEditingController();
   ValidationResult? _validation;
 
   /// Current preview
@@ -52,6 +56,10 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
   void dispose() {
     _numberController.dispose();
     _pointsController.dispose();
+    _openPannaController.dispose();
+    _openAnkController.dispose();
+    _closeAnkController.dispose();
+    _closePannaController.dispose();
     super.dispose();
   }
 
@@ -60,14 +68,74 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
   //------------------------------------------------------------
 
   void _calculatePreview() {
-    final input = _numberController.text.trim();
+    String input = "";
+
+    if (widget.gameType == GameType.halfSangam) {
+      // Open Half
+      if (_openPannaController.text.isNotEmpty) {
+        input =
+            "${_openPannaController.text.trim()}-${_closeAnkController.text.trim()}";
+      }
+      // Close Half
+      else {
+        input =
+            "${_openAnkController.text.trim()}-${_closePannaController.text.trim()}";
+      }
+    } else if (widget.gameType == GameType.fullSangam) {
+      input =
+          "${_openPannaController.text.trim()}-${_closePannaController.text.trim()}";
+    } else {
+      input = _numberController.text.trim();
+    }
 
     final points = int.tryParse(_pointsController.text) ?? 0;
 
-    final validation = GameValidator.validate(
-      gameType: widget.gameType,
-      input: input,
-    );
+    ValidationResult validation;
+
+    if (widget.gameType == GameType.halfSangam) {
+      // Open Half
+      if (_openPannaController.text.isNotEmpty) {
+        validation = GameValidator.validatePanna(
+          _openPannaController.text.trim(),
+        );
+
+        if (!validation.isValid) {
+        } else {
+          validation = GameValidator.validate(
+            gameType: GameType.singleAnk,
+            input: _closeAnkController.text.trim(),
+          );
+        }
+      }
+      // Close Half
+      else {
+        validation = GameValidator.validate(
+          gameType: GameType.singleAnk,
+          input: _openAnkController.text.trim(),
+        );
+
+        if (validation.isValid) {
+          validation = GameValidator.validatePanna(
+            _closePannaController.text.trim(),
+          );
+        }
+      }
+    } else if (widget.gameType == GameType.fullSangam) {
+      validation = GameValidator.validatePanna(
+        _openPannaController.text.trim(),
+      );
+
+      if (validation.isValid) {
+        validation = GameValidator.validatePanna(
+          _closePannaController.text.trim(),
+        );
+      }
+    } else {
+      validation = GameValidator.validate(
+        gameType: widget.gameType,
+        input: input,
+      );
+    }
 
     if (!validation.isValid || points <= 0) {
       setState(() {
@@ -96,7 +164,25 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
   void _addBet() {
     if (_previewBets.isEmpty) return;
 
-    final input = _numberController.text.trim();
+    String input = "";
+
+    if (widget.gameType == GameType.halfSangam) {
+      // Open Half
+      if (_openPannaController.text.isNotEmpty) {
+        input =
+            "${_openPannaController.text.trim()}-${_closeAnkController.text.trim()}";
+      }
+      // Close Half
+      else {
+        input =
+            "${_openAnkController.text.trim()}-${_closePannaController.text.trim()}";
+      }
+    } else if (widget.gameType == GameType.fullSangam) {
+      input =
+          "${_openPannaController.text.trim()}-${_closePannaController.text.trim()}";
+    } else {
+      input = _numberController.text.trim();
+    }
 
     final points = int.parse(_pointsController.text);
 
@@ -112,9 +198,11 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
 
       _recalculateTotals();
 
-      _numberController.clear();
+      _openPannaController.clear();
+      _openAnkController.clear();
+      _closeAnkController.clear();
+      _closePannaController.clear();
       _pointsController.clear();
-
       _previewBets.clear();
 
       _validation = null;
@@ -198,16 +286,31 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
               //--------------------------------------------------
               // Number
               //--------------------------------------------------
-              InputCard(
-                numberController: _numberController,
-                pointsController: _pointsController,
-                label: widget.gameType.title,
-                errorText: _validation?.isValid == false
-                    ? _validation!.message
-                    : null,
-                onNumberChanged: (_) => _calculatePreview(),
-                onPointsChanged: (_) => _calculatePreview(),
-              ),
+              if (widget.gameType == GameType.halfSangam ||
+                  widget.gameType == GameType.fullSangam)
+                SangamInputCard(
+                  isHalfSangam: widget.gameType == GameType.halfSangam,
+
+                  openPannaController: _openPannaController,
+                  openAnkController: _openAnkController,
+                  closeAnkController: _closeAnkController,
+                  closePannaController: _closePannaController,
+
+                  pointsController: _pointsController,
+
+                  onChanged: _calculatePreview,
+                )
+              else
+                InputCard(
+                  numberController: _numberController,
+                  pointsController: _pointsController,
+                  label: widget.gameType.title,
+                  errorText: _validation?.isValid == false
+                      ? _validation!.message
+                      : null,
+                  onNumberChanged: (_) => _calculatePreview(),
+                  onPointsChanged: (_) => _calculatePreview(),
+                ),
 
               const SizedBox(height: 18),
 

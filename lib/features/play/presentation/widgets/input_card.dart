@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'number_input.dart';
-import 'points_input.dart';
+import 'package:d_matka/shared/widgets/app_input_field.dart';
 
 class InputCard extends StatelessWidget {
   final TextEditingController numberController;
@@ -31,37 +30,38 @@ class InputCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Color(0xFFD4AF37)),
+        border: Border.all(color: const Color(0xFFD4AF37)),
         boxShadow: [
           BoxShadow(
-            color: const Color.fromARGB(50, 0, 0, 0)..withValues(alpha: .05),
+            color: Colors.black.withValues(alpha: .05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
       ),
-      child: Column(
+      child: Row(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: NumberInput(
-                  controller: numberController,
-                  label: "Number",
-                  errorText: errorText,
-                  onChanged: onNumberChanged,
-                ),
-              ),
+          Expanded(
+            child: AppInputField(
+              controller: numberController,
+              label: label,
+              hintText: "Enter Number",
+              errorText: errorText,
+              maxLength: 10,
+              onChanged: onNumberChanged,
+            ),
+          ),
 
-              const SizedBox(width: 12),
+          const SizedBox(width: 12),
 
-              Expanded(
-                child: PointsInput(
-                  controller: pointsController,
-                  onChanged: onPointsChanged,
-                ),
-              ),
-            ],
+          Expanded(
+            child: AppInputField(
+              controller: pointsController,
+              label: "Points",
+              hintText: "Enter Points",
+              maxLength: 6,
+              onChanged: onPointsChanged,
+            ),
           ),
         ],
       ),
