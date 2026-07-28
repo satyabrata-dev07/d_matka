@@ -157,6 +157,27 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
     });
   }
 
+  int _getInputMaxLength() {
+    switch (widget.gameType) {
+      case GameType.singleAnk:
+        return 1;
+
+      case GameType.jodi:
+        return 2;
+
+      case GameType.singlePanna:
+      case GameType.doublePanna:
+      case GameType.triplePanna:
+        return 3;
+
+      case GameType.spMotor:
+      case GameType.dpMotor:
+        return 10;
+
+      default:
+        return 10;
+    }
+  }
   //------------------------------------------------------------
   /// ADD
   //------------------------------------------------------------
@@ -302,6 +323,8 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
                 )
               else
                 InputCard(
+                  maxLength: _getInputMaxLength(),
+
                   numberController: _numberController,
                   pointsController: _pointsController,
                   label: widget.gameType.title,
@@ -311,9 +334,6 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
                   onNumberChanged: (_) => _calculatePreview(),
                   onPointsChanged: (_) => _calculatePreview(),
                 ),
-
-              const SizedBox(height: 18),
-
               //--------------------------------------------------
               // Live Preview
               //--------------------------------------------------

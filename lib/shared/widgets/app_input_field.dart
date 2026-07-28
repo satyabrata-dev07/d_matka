@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:d_matka/core/constants/app_colors.dart';
 
@@ -49,6 +50,11 @@ class AppInputField extends StatelessWidget {
       keyboardType: keyboardType,
       textAlign: textAlign,
 
+      inputFormatters: [
+        FilteringTextInputFormatter.digitsOnly,
+        if (maxLength != null) LengthLimitingTextInputFormatter(maxLength),
+      ],
+
       style: TextStyle(
         fontSize: 17,
         fontWeight: FontWeight.w600,
@@ -59,8 +65,7 @@ class AppInputField extends StatelessWidget {
         labelText: label,
         hintText: hintText,
         errorText: errorText,
-
-        counterText: maxLength == null ? null : "",
+        counterText: "",
 
         floatingLabelBehavior: FloatingLabelBehavior.never,
 

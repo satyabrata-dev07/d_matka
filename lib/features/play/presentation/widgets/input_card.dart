@@ -9,6 +9,8 @@ class InputCard extends StatelessWidget {
   final String label;
   final String? errorText;
 
+  final int maxLength;
+
   final ValueChanged<String> onNumberChanged;
   final ValueChanged<String> onPointsChanged;
 
@@ -18,6 +20,7 @@ class InputCard extends StatelessWidget {
     required this.pointsController,
     required this.label,
     required this.errorText,
+    required this.maxLength,
     required this.onNumberChanged,
     required this.onPointsChanged,
   });
@@ -47,7 +50,7 @@ class InputCard extends StatelessWidget {
               label: label,
               hintText: "Enter Number",
               errorText: errorText,
-              maxLength: 10,
+              maxLength: maxLength,
               onChanged: onNumberChanged,
             ),
           ),

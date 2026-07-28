@@ -92,17 +92,17 @@ class BetSlipCard extends StatelessWidget {
           //--------------------------------------------------
           if (entries.isEmpty)
             Expanded(
-              child: Center(
+              child: SingleChildScrollView(
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       Icons.receipt_long_outlined,
-                      size: 55,
+                      size: 42,
                       color: Colors.grey.shade400,
                     ),
 
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
 
                     Text(
                       "No Bets Added Yet",
@@ -113,7 +113,7 @@ class BetSlipCard extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 4),
 
                     Text(
                       "Enter number and points,\nthen tap ADD.",

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:d_matka/core/constants/app_colors.dart';
 import 'package:d_matka/features/play/engine/calculators/ank_calculator.dart';
 import 'half_sangam_toggle.dart';
+import 'package:d_matka/features/play/engine/validators/game_validator.dart';
 
 class SangamInputCard extends StatefulWidget {
   final bool isHalfSangam;
@@ -39,7 +40,8 @@ class SangamInputCard extends StatefulWidget {
 
 class _SangamInputCardState extends State<SangamInputCard> {
   HalfSangamMode _mode = HalfSangamMode.openHalf;
-
+  String? _openPannaError;
+  String? _closePannaError;
   bool get _openHalf =>
       !widget.isHalfSangam || _mode == HalfSangamMode.openHalf;
 
@@ -89,7 +91,7 @@ class _SangamInputCardState extends State<SangamInputCard> {
                 flex: 3,
                 child: _buildInput(
                   controller: widget.openPannaController,
-                  errorText: widget.openPannaError,
+                  errorText: _openPannaError,
                   label: "Open Panna",
                   enabled: _openHalf,
                   maxLength: 3,
@@ -135,7 +137,7 @@ class _SangamInputCardState extends State<SangamInputCard> {
                   controller: widget.closePannaController,
                   enabled: !widget.isHalfSangam || _closeHalf,
                   label: "Close Panna",
-                  errorText: widget.closePannaError,
+                  errorText: _closePannaError,
                   maxLength: 3,
                   onChanged: _closePannaChanged,
                 ),
@@ -167,14 +169,26 @@ class _SangamInputCardState extends State<SangamInputCard> {
   //--------------------------------------------------
 
   void _openPannaChanged(String value) {
-    if (value.length == 3) {
-      widget.openAnkController.text = AnkCalculator.fromPanna(value).toString();
-    } else {
-      widget.openAnkController.clear();
-    }
+    setState(() {
+      _openPannaError = null;
+
+      if (value.length == 3) {
+        final validation = GameValidator.validatePanna(value);
+
+        if (validation.isValid) {
+          widget.openAnkController.text = AnkCalculator.fromPanna(
+            value,
+          ).toString();
+        } else {
+          widget.openAnkController.clear();
+          _openPannaError = validation.message;
+        }
+      } else {
+        widget.openAnkController.clear();
+      }
+    });
 
     widget.onChanged();
-    setState(() {});
   }
 
   //--------------------------------------------------
@@ -182,16 +196,26 @@ class _SangamInputCardState extends State<SangamInputCard> {
   //--------------------------------------------------
 
   void _closePannaChanged(String value) {
-    if (value.length == 3) {
-      widget.closeAnkController.text = AnkCalculator.fromPanna(
-        value,
-      ).toString();
-    } else {
-      widget.closeAnkController.clear();
-    }
+    setState(() {
+      _closePannaError = null;
+
+      if (value.length == 3) {
+        final validation = GameValidator.validatePanna(value);
+
+        if (validation.isValid) {
+          widget.closeAnkController.text = AnkCalculator.fromPanna(
+            value,
+          ).toString();
+        } else {
+          widget.closeAnkController.clear();
+          _closePannaError = validation.message;
+        }
+      } else {
+        widget.closeAnkController.clear();
+      }
+    });
 
     widget.onChanged();
-    setState(() {});
   }
 
   //--------------------------------------------------
